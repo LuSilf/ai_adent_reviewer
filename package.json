@@ -1,0 +1,30 @@
+{
+  "name": "pi-reviewer",
+  "version": "0.1.0",
+  "description": "Автоматический LLM-ревьюер merge request'ов в GitLab на базе pi-mono (фаза 1: tracer bullet)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "mr-review": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@mariozechner/pi-ai": "^0.68.0",
+    "dotenv": "^16.4.5",
+    "dotenv-expand": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
