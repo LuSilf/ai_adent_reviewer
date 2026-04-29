@@ -11,6 +11,7 @@ export interface Config {
 	llmBaseUrl: string;
 	llmApiKey: string;
 	llmModel: string;
+	llmMaxTokens: number;
 	embeddingBaseUrl: string;
 	embeddingApiKey: string;
 	embeddingModel: string;
@@ -57,6 +58,7 @@ export function loadConfig(): Config {
 		llmBaseUrl: required("LLM_BASE_URL").replace(/\/+$/, ""),
 		llmApiKey: required("LLM_API_KEY"),
 		llmModel: required("LLM_MODEL"),
+		llmMaxTokens: parseInt10(optional("LLM_MAX_TOKENS", "16384"), 16384),
 		embeddingBaseUrl: optional("EMBEDDING_BASE_URL", "").replace(/\/+$/, ""),
 		embeddingApiKey: optional("EMBEDDING_API_KEY", ""),
 		embeddingModel: optional("EMBEDDING_MODEL", ""),

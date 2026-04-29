@@ -226,7 +226,12 @@ async function main(): Promise<void> {
 		console.error(`[pi-reviewer] calling LLM (${config.llmModel})...`);
 
 		const result = await runReview(
-			{ baseUrl: config.llmBaseUrl, apiKey: config.llmApiKey, modelId: config.llmModel },
+			{
+				baseUrl: config.llmBaseUrl,
+				apiKey: config.llmApiKey,
+				modelId: config.llmModel,
+				maxTokens: config.llmMaxTokens,
+			},
 			systemPrompt,
 			userPrompt,
 			{

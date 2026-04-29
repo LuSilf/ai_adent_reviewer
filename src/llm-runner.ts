@@ -4,7 +4,10 @@ export interface LlmConfig {
 	baseUrl: string;
 	apiKey: string;
 	modelId: string;
+	maxTokens?: number;
 }
+
+const DEFAULT_MAX_TOKENS = 16_384;
 
 export interface LlmResult {
 	text: string;
@@ -35,7 +38,7 @@ export async function runReview(
 		input: ["text"],
 		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 		contextWindow: 128_000,
-		maxTokens: 4096,
+		maxTokens: llm.maxTokens ?? DEFAULT_MAX_TOKENS,
 	};
 
 	const context: Context = {
@@ -52,7 +55,7 @@ export async function runReview(
 	const events = stream(model, context, {
 		apiKey: llm.apiKey,
 		temperature: 0.2,
-		maxTokens: 4096,
+		maxTokens: llm.maxTokens ?? DEFAULT_MAX_TOKENS,
 	});
 
 	if (hooks.onEvent) {
